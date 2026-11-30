@@ -190,6 +190,12 @@ un projet dans les données générées. L'adresse de la page vient, elle, du no
 | `page_bg_color`, `page_bg_image` | Fond de la page |
 | `surface_color`, `text_color`, `divider_color` | Fond des cartes, couleur du texte, couleur des séparateurs |
 | `ink_bg`, `ink_fg` | Barre du haut et menu latéral en couleurs sombres (fond, texte) |
+| `share_title`, `share_description`, `share_image` | Aperçu affiché quand la page est partagée (voir ci-dessous) |
+
+**Aperçu de partage** — quand un lien est partagé (LinkedIn, Teams, Slack…), l'aperçu
+reprend le titre du projet, son `subtitle` et son `logo`. Les clés `share_*` de `@meta`
+les remplacent, par exemple une image plus large que le logo
+(`- share_image: data/apercu.png`). La description est coupée vers 200 caractères.
 
 **`@header`** — `title` (nom du projet), `subtitle`, `logo`, `category`, `tags`
 (séparés par `;`). Le portail reprend `title`, `subtitle` et `tags` dans sa liste.
@@ -297,7 +303,9 @@ Le fichier `portal/portal.md` est **obligatoire** : sans lui, le site ne démarr
 - `hero_bg`, `hero_fg` : fond et texte du bandeau d'accueil et de la barre de navigation ;
 - `ink_bg`, `ink_fg` : fond et texte des sections `ink` et du pied de page.
 
-**`@header`** — `site_name`, `site_subtitle`, `logo_url`.
+**`@header`** — `site_name`, `site_subtitle`, `logo_url`. Ils donnent aussi le titre de
+l'onglet et l'aperçu de partage du portail (avec `hero.description`) ; les clés
+`share_title`, `share_description` et `share_image` de `@meta` les remplacent.
 
 **`@hero`** — bandeau d'accueil : `title`, `subtitle`, `description`, `cta_label`
 (texte du bouton), `cta_url`, `background` (image). Le bouton :
