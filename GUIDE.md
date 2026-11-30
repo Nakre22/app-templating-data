@@ -45,6 +45,7 @@ dépôt/
 | `@meta`, `@header`, `@hero`, `@contact`, `@footer` | Réglages de page (couleurs, en-tête, contact…), suivis de lignes `- clé: valeur` |
 | `@section <id> "Libellé"` | Ouvre une section. `id` = ancre dans l'adresse (`#id`), le libellé est le titre affiché |
 | `- group: Nom` (juste sous `@section`) | Groupe de la section dans le menu latéral (page projet) |
+| `@group Nom` (entre deux sections) | Même groupe pour toutes les sections qui suivent ; `@group` seul l'annule |
 | `- surface: light \| mid \| ink` (juste sous `@section`) | Fond de la section (portail) |
 | `@<palette>` (ex. `@people`) | Insère un bloc mis en forme : une liste de membres, de documents… |
 | `@item <Nom>` | Ajoute une entrée à la palette, suivie de ses `- clé: valeur` |
@@ -94,7 +95,11 @@ Texte normal après la liste des membres.
     `projects`, gardez un `cta_url` explicite.
 
   Aucun `id` n'est réservé sur les pages projet.
-- **Directive en minuscules** : `@Section` n'est pas reconnu.
+- **Majuscules indifférentes** dans les directives et les clés : `@Section`, `@ITEM`,
+  `- Role:` valent `@section`, `@item`, `- role:`. Un espace avant les deux-points est
+  accepté (`- role : Chercheuse`). Les clés restent sans accent (`rôle` n'est pas lu).
+- **Groupe partagé** : `@group Productions` place toutes les sections suivantes dans ce
+  groupe, sans répéter `- group:` ; un `- group:` sous une section reste prioritaire.
 - **Deux sections avec le même `id`** : la seconde devient `id-2`.
 - **Une valeur sur plusieurs lignes** : une ligne qui suit directement `- clé: valeur`
   la prolonge.
@@ -195,7 +200,7 @@ un projet dans les données générées. L'adresse de la page vient, elle, du no
 
 **`@footer`** — `copyright` et liens sociaux (voir le portail).
 
-**Menu latéral** — chaque section y figure sous son `- group:`. Les groupes apparaissent
+**Menu latéral** — chaque section y figure sous son groupe (`- group:` ou `@group`). Les groupes apparaissent
 dans l'ordre où ils sont rencontrés ; leurs noms sont libres (ex. Home, Productions,
 News & Events, Miscellaneous, Members).
 
@@ -335,11 +340,20 @@ Un projet apparaît dans `@projectlist` dès que son dossier existe. Avec
 
 ## 9. Dépannage
 
+**Vérifier son contenu : la page `/check`.** Après un push, ouvrez l'adresse du site suivie
+de `/check` (ex. `https://monsite.fr/check`). Elle liste, page par page, les problèmes
+relevés avec le fichier et la ligne concernés, y compris dans les fichiers inclus :
+palette inconnue (avec le nom proche suggéré), directive mal écrite, titre sans espace
+après `#`, clé accentuée, texte ignoré faute de `@end`, bloc `:::` non fermé, `id` en
+double, date d'événement illisible, lien `#ancre` sans section, `@include` introuvable,
+fichier absent de `data/`. Aucune page du site n'y renvoie et les moteurs de recherche
+ne l'indexent pas. Les noms de champs (`- emial:`) ne sont pas encore vérifiés.
+
 | Symptôme | Cause probable |
 |---|---|
 | La page n'est pas à jour | Attendre jusqu'à 5 minutes après le push |
 | La page affiche « could not be found » | Adresse différente du nom du dossier, dossier sans `.md`, ou fichier sans aucune directive `@section`/`@meta` |
-| Une section est fusionnée avec la précédente | `@section` mal écrit : la directive s'écrit en minuscules et seule sur sa ligne |
+| Une section est fusionnée avec la précédente | `@section` mal écrit : la directive doit être seule sur sa ligne, sans espace après `@` |
 | Du texte a disparu après une liste | Il suivait un item sans `@end` : ajoutez `@end` avant le texte |
 | Un événement est sous « Date to be announced » | Date absente, impossible (31 février) ou dans un autre format |
 | Une vidéo s'affiche comme un simple lien | Hébergeur autre que YouTube/Vimeo, ou lien `http` (non `https`) |
