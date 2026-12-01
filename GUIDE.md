@@ -256,14 +256,6 @@ Champs : `date` (`2026-03-20` ou `20/03/2026`), `type` (sa couleur dépend des m
 
 Une date absente ou illisible place l'événement sous « Date to be announced ».
 
-**Agendas.** La page propose « Subscribe to this calendar » (les événements du projet
-dans Outlook, Apple Calendar ou Google Agenda, mis à jour automatiquement) et, sur
-chaque événement à venir, « Add to calendar ». Les événements durent la journée
-entière : l'heure n'est pas transmise. Un abonnement suit les modifications (titre,
-date, suppression) à chaque rafraîchissement ; Google Agenda ne le relit que toutes les
-12 à 24 heures. Un événement ajouté par « Add to calendar » est une copie : il n'est
-plus mis à jour ensuite.
-
 ### `@software` — logiciels
 Champs : `author`, `abstract`, `download` (lien de téléchargement ou d'accès).
 
@@ -336,14 +328,14 @@ Chaque `@section` devient une entrée de la barre de navigation (plus « Contact
 | `@stats` | `@item` seul + `value`, `label` | Chiffres clés ; ce qui suit le nombre (`+` dans `200+`) est mis en couleur |
 | `@features` | `icon` (nom d'icône Material, ex. `psychology`), `description` | Axes de recherche |
 | `@projectlist` | `description` (du bloc) | **Liste automatique de tous les projets** du dépôt |
-| `@upcoming` | `limit` (5 par défaut), `description` | **Prochains événements et séminaires de tous les projets**, du plus proche au plus lointain, plus un lien « Subscribe to the calendar » |
+| `@upcoming` | `limit` (5 par défaut), `description` | **Prochains événements et séminaires de tous les projets**, du plus proche au plus lointain |
 | `@partners` | `logo`, `url`, `description` | Grille de logos. `url` peut être externe ou `/project/x` |
 | `@members` | `image`, `description`, `email`, `phone`, `website`…, réseaux sociaux | Cartes portrait |
 | Texte normal, titres | — | Paragraphes, ex. une section « À propos » |
 
 Un projet apparaît dans `@projectlist` dès que son dossier existe. Avec
 `- external_url:` dans son `@meta`, il renvoie vers ce site externe, et ses
-événements ne figurent ni dans `@upcoming` ni dans l'agenda du site.
+événements ne figurent pas dans `@upcoming`.
 
 `@upcoming` reprend les `@events` et `@seminars` des pages projet : rien à recopier.
 Sans événement à venir, la section affiche « No upcoming events ». Exemple :
